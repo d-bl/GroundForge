@@ -31,7 +31,6 @@ GF_tiles = {
                 GF_panel.load({
                     id: safePanelId,
                     parent: previewDiv,
-                    size:{width:'360px', height: '200px'},
                     caption: `
                     ${text}: change&nbsp;
                     <a href="${(xlink||'').replace(/pattern.html/, 'stitches.html')}" target="_blank">stitches</a>&nbsp;
@@ -42,8 +41,6 @@ GF_tiles = {
                 GF_panel.diagramSVG({id: safePanelId, query: q, type: 'pair'});
                 const panelContent = document.getElementById(safePanelId);
                 if (!panelContent) return;
-                panelContent.style.resize = 'none';
-                panelContent.style.overflow = 'hidden';
                 panelContent.lastElementChild.querySelector(':scope > g')
                     .setAttribute('transform','scale(1.3) translate(-65,-18)');
                 panelContent.lastElementChild.setAttribute('width', 182);
@@ -61,7 +58,7 @@ GF_tiles = {
         return false;
     },
     load(parent = document.body) {
-        GF_panel.load({caption: "configurations", id: "patterns", controls: ["resize"], size:{width:'100%', height: '300px'}, parent: parent});
+        GF_panel.load({caption: "configurations", id: "patterns", controls: ["resize"], parent: parent});
         parent.insertAdjacentHTML('beforeend', `<div id="previews"></div>`);
         this.loadGallery({});
     },

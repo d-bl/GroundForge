@@ -1,0 +1,7 @@
+.gf_panel {display: inline-block;}
+.gf_panel > div {width: 300px; height: 300px; overflow: auto; resize: both; border: #ddd solid 1px;}
+.gf_panel > figcaption {width: 100%; box-sizing: border-box; background-color: #ddd;}
+.gf_panel > figcaption img, .gf_panel > figcaption > input {margin-left: 0.5em;}
+.gf_panel > figcaption > pre {padding: 0; margin: 0; background: #ddd;}
+.gf_panel > #pairs, .gf_panel > #droste {width: 400px; height: 200px;}
+.gf_panel > #nets {width: 400px; height: 2em;}

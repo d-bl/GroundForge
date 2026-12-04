@@ -1,6 +1,8 @@
 ---
 layout: default
 title: API demo
+css:
+  - panels-demo.css
 ---
 
 Panels
@@ -25,14 +27,6 @@ This widget is intended to replace hardcoded content on the pages
 Widget demo's
 -------------
 
-<style>
-        .gf_panel {display: inline-block;}
-        .gf_panel > div {width: 100%; overflow: auto; resize:both; border: #ddd solid 1px; }
-        .gf_panel > figcaption {width: 100%; box-sizing: border-box; background-color: #ddd; }
-        .gf_panel > figcaption img, .gf_panel > figcaption > input {margin-left: 0.5em;}
-        .gf_panel > figcaption > pre {padding:0; margin:0; background: #ddd}
-</style>
-
 <script src="/GroundForge/js/d3.v4.min.js" type="text/javascript"></script>
 <script src="/GroundForge/js/GroundForge-opt.js" type="text/javascript"></script>
 <script src="/GroundForge/js/panel.js" type="text/javascript"></script>
@@ -48,7 +42,6 @@ Widget demo's
     id: "pairs",
     wandHref: 'javascript: return 0',
     controls: ['resize'],
-    size: {width: "400px", height: "200px"},
     parent: document.currentScript.parentNode
   });
   GF_panel.diagramSVG({id: 'pairs', query:window.q, type: "pair"});
@@ -72,7 +65,6 @@ Widget demo's
     caption: "stitches",
     id: "droste",
     controls: ['cleanup', 'resize'],
-    size: {width: "400px", height: "200px"},
     parent: document.currentScript.parentNode
   });
   document.getElementById('droste').outerHTML = '<textarea id="droste" name="droste">ctc,cross=ct,a1=ct</textarea>';
@@ -80,7 +72,7 @@ Widget demo's
 
 ### 4
 <script type="text/javascript"> 
-  const opts4 = {caption:"<pre>bd\npq</pre>", id:"nets", size: { width:"400px", height: "2em"}, parent: document.currentScript.parentNode};
+  const opts4 = {caption:"<pre>bd\npq</pre>", id:"nets", parent: document.currentScript.parentNode};
   GF_panel.load(opts4);
   document.getElementById('nets').innerHTML = "No significant content, just a demo of a multiline caption.";
 </script>
@@ -89,7 +81,8 @@ Widget demo's
 Usage in github.io markdown
 ---------------------------
 
-See [source]({{site.github.repository_url}}/blame/master/docs/{{page.path}}#L28-L66).
+See the [page source]({{site.github.repository_url}}/blob/master/docs/{{page.path}})
+and [demo styles](/GroundForge/assets/css/panels-demo.css).
 
 This example assumes you have a fork of this repository
 and its _docs_ folder [configured](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-from-a-branch)
@@ -98,5 +91,9 @@ and images used by the _panel.js_ and adjust all their paths.
 
 Widget description
 ------------------
+
+The [demo styles](/GroundForge/assets/css/panels-demo.css) define default
+300px by 300px dimensions. Set panel dimensions with CSS selectors targeting
+their IDs; the reset control restores those CSS-defined dimensions.
 
 See jsDoc, either in the source code or as generated with a GitHub workflow, uploaded with releases.

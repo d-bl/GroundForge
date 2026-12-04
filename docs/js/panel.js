@@ -10,12 +10,10 @@ const GF_panel = {
         {width: 1122.5197, height: 1587.4016}, // A3
         {width: 1587.4016, height: 2245.3094} // A2
     ],
-    panelSize: {width: '300px', height: '300px'}, // default panel size
-
     /**
      * Creates the panel structure with a configurable set of controls in the caption.
      *
-     *     <figure class="gf-panel"><figcaption>...</figcaption><div id="..."></div></figure>
+     *     <figure class="gf_panel"><figcaption>...</figcaption><div id="..."></div></figure>
      *
      * @param {Object} config - Configuration for the panel.
      * @param {string} config.caption - Plain text or HTML string generated at the start of the `figcaption`.
@@ -30,16 +28,13 @@ const GF_panel = {
      *        looks and dialog may vary per browser.
      *        Its value is used to highlight threads or stitches in thread diagrams.
      *   - 'resize': Adds maximize, minimize, and reset size controls.
-     * @param {Object} [config.size] - Optional size for the panel (e.g., `{width: '300px', height: '300px'}`).
+     * Panel dimensions are defined in CSS; reset restores those dimensions.
      * @param {HTMLElement} [config.parent] - The parent element to which the panel will be appended.
      *   Default: `document.body`.
      */
     load(config) {
-        const { caption, id, wandHref, controls = [], size = this.panelSize, parent } = config;
+        const { caption, id, wandHref, controls = [], parent = document.body } = config;
         const isArray = Array.isArray(controls);
-        const sizeStr = JSON.stringify(size)
-            .replace(/\n/g, "")
-            .replace(/"/g, "'");
 
         const cleanup = isArray && controls.includes('cleanup') ? `
             <a href="javascript:GF_panel.cleanupStitches('${id}')" title="clean up"><img src="/GroundForge/images/broom.png" alt="broom"></a>
@@ -56,7 +51,7 @@ const GF_panel = {
         ` : '';
         const resize = isArray && controls.includes('resize') ? `
             <a href="javascript:GF_panel.maximize('${id}')" title="maximize"><img src="/GroundForge/images/maximize.png" alt="maximize"></a>
-            <a href="javascript:GF_panel.resetDimensions('${id}',${sizeStr})" title="reset to default"><img src="/GroundForge/images/reset-dimensions.png" alt="default"></a>
+            <a href="javascript:GF_panel.resetDimensions('${id}')" title="reset to default"><img src="/GroundForge/images/reset-dimensions.png" alt="default"></a>
             <a href="javascript:GF_panel.minimize('${id}')" title="minimize"><img src="/GroundForge/images/minimize.png" alt="minimize"></a>
         ` : '';
         const figure = document.createElement('figure');
@@ -72,7 +67,6 @@ const GF_panel = {
             <div id="${id}"></div>
         `.trim();
         parent.append(figure);
-        this.resetDimensions(id, size);
     },
 
     /**
@@ -138,15 +132,11 @@ const GF_panel = {
         console.log(`nudge called for container ${containerId} and diagram type ${type}`);
         nudgeDiagram(d3.select('#' + containerId).select("svg"), type);
     },
-    resetDimensions(containerId, size = this.panelSize) {
+    resetDimensions(containerId) {
         const el = document.getElementById(containerId);
-        const {width, height} = {
-            ...this.panelSize,
-            ...(typeof size === 'object' && size !== null ? size : this.panelSize)
-        };
         if (el) {
-            el.style.width = width;
-            el.style.height = height;
+            el.style.removeProperty('width');
+            el.style.removeProperty('height');
         }
         return false;
     },

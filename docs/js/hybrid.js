@@ -286,10 +286,10 @@ const GF_hybrid = {
     },
     galleryPanels: {
         specs: {
-            'pattern': {caption: 'Pattern gallery', height: '150px', load(){GF_tiles.loadGallery({jsAction: 'GF_hybrid.setPattern(this);return false;', containerId: 'pattern'});} },
-            'snow3': {caption: '3/6 pair snow gallery', height: '50px', load(){GF_hybrid.recipes.createSnowGallery(GF_hybrid.recipes.snow3, 'snow3', `mix4snow`);}},
-            'snow4': {caption: '4/8 pair snow gallery', height: '65px', load(){GF_hybrid.recipes.createSnowGallery(GF_hybrid.recipes.snow4, 'snow4', `images/4-8-legs`);}},
-            'stitches': {caption: 'Stitches gallery', height: '100px', load(){GF_hybrid.recipes.createStitchGallery('stitches');}}
+            'pattern': {caption: 'Pattern gallery', load(){GF_tiles.loadGallery({jsAction: 'GF_hybrid.setPattern(this);return false;', containerId: 'pattern'});} },
+            'snow3': {caption: '3/6 pair snow gallery', load(){GF_hybrid.recipes.createSnowGallery(GF_hybrid.recipes.snow3, 'snow3', `mix4snow`);}},
+            'snow4': {caption: '4/8 pair snow gallery', load(){GF_hybrid.recipes.createSnowGallery(GF_hybrid.recipes.snow4, 'snow4', `images/4-8-legs`);}},
+            'stitches': {caption: 'Stitches gallery', load(){GF_hybrid.recipes.createStitchGallery('stitches');}}
         },
         createHTML(container) {
             const galleryKeys = Object.keys(this.specs);
@@ -306,8 +306,7 @@ const GF_hybrid = {
                     }
                 });
                 const chooser = `<select class="galleryChooser" onchange="GF_hybrid.galleryPanels.switchVisibleGallery(this, ${i});">${options}</select>`;
-                const sizeOptions = {width:'100%', height: this.specs[key1].height};
-                GF_panel.load({caption: chooser, id: key1, controls: ["resize"], size: sizeOptions, parent: container});
+                GF_panel.load({caption: chooser, id: key1, controls: ["resize"], parent: container});
                 document.getElementById(key1).parentNode.style.display = 'none';
             }
             document.getElementById('pattern').parentNode.insertAdjacentHTML(
@@ -709,7 +708,7 @@ const GF_hybrid = {
         const pairWandHref = "javascript:GF_hybrid.generateSelectedDiagram('pair');GF_hybrid.setStitchEvents();document.getElementById('thread_panel').style.backgroundColor = GF_hybrid.dirtyBackGround;void(0);";
         const threadWandHref = "javascript:GF_hybrid.generateSelectedDiagram('thread')";
         this.galleryPanels.createHTML(container);
-        GF_panel.load({caption: "tweak selected stitch", id: "tweak", size:{width:'100%', height: 'auto'}, parent: container});
+        GF_panel.load({caption: "tweak selected stitch", id: "tweak", parent: container});
         container.insertAdjacentHTML('beforeend',`
             <p>
                 ${this.patternLink.getLinkHtmlString()}

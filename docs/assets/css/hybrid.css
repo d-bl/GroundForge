@@ -1,5 +1,5 @@
 .gf_panel {display: inline-block; margin: 4px; vertical-align: top}
-.gf_panel > div {width: 100%; overflow: auto; resize:both; border: #ddd solid 1px; }
+.gf_panel > div {width: 300px; height: 300px; overflow: auto; resize:both; border: #ddd solid 1px; }
 .gf_panel > figcaption {width: 100%; height:2.5em; padding-bottom: 0.2em; padding-left:0.5em; margin-left:0; margin-bottom:0; box-sizing: border-box; display: flex; align-items: center; background-color: #ddd; }
 .gf_panel > figcaption img {margin-left: 0.5em;}
 .gf_panel > figcaption > input {margin-left: 0.5em; width: 3em;}
@@ -7,7 +7,12 @@
 .gf_panel > div > input { width: calc(100% - 1px)}
 .gf_panel > #stitches > figure { display: inline-block; margin: 2px; }
 .gf_panel > #stitches > figure > figcaption{ background-color: #ffffff; }
-#tweak {resize: none;}
+.gf_panel > :is(#pattern, #snow3, #snow4, #stitches, #tweak) {width: 100%;}
+.gf_panel > #pattern {height: 150px;}
+.gf_panel > #snow3 {height: 50px;}
+.gf_panel > #snow4 {height: 65px;}
+.gf_panel > #stitches {height: 100px;}
+.gf_panel > #tweak {height: auto; resize: none;}
 #tweak input {width: calc(100% - 2.5em); margin-left: 2em; }
 #snow3 {resize: vertical;}
 
