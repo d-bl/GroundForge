@@ -743,7 +743,6 @@ const GF_hybrid = {
         GF_panel.load({caption: 'stitch enumeration', id: "legend_panel", controls: ["resize"], parent: container});
         this.steps.setListeners();
         document.getElementById('tweak').insertAdjacentHTML('beforeend', GF_hybrid.tweak.getHtmlString());
-        document.getElementById('tweak').parentNode.style = `width: calc(100% - 7px)`;
         for (let type of ["pair", "thread"]) {
             const panelEl = document.getElementById(type + '_panel');
             panelEl.innerHTML = "Click/tap the wand to (re)generate the diagram. Large diagrams may take several seconds.";

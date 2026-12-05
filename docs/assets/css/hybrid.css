@@ -8,13 +8,16 @@
 .gf_panel > #stitches > figure { display: inline-block; margin: 2px; }
 .gf_panel > #stitches > figure > figcaption{ background-color: #ffffff; }
 .gf_panel > :is(#pattern, #snow3, #snow4, #stitches, #tweak) {width: 100%;}
-.gf_panel > #pattern {height: 150px;}
-.gf_panel > #snow3 {height: 50px;}
-.gf_panel > #snow4 {height: 65px;}
-.gf_panel > #stitches {height: 100px;}
-.gf_panel > #tweak {height: auto; resize: none;}
+#pattern {height: 150px;}
+#snow3 {height: 50px;}
+#snow4 {height: 65px;}
+ #stitches {height: 100px;}
+#tweak {height: auto; resize: none;}
 #tweak input {width: calc(100% - 2.5em); margin-left: 2em; }
-#snow3 {resize: vertical;}
+#snow3, #snow4, #stitches, #pattern {resize: vertical;}
+.gf_panel:has(> #tweak) {
+    width: calc(100% - 7px);
+}
 
 /* use full page width but leave room for sidebar */
 .inner { width: calc(100% - 6em); margin-left: 2em; margin-right: 2em; }
