@@ -14,7 +14,9 @@ Snow Mixer
 
 You can find some hints below the diagrams.
 
-<fieldset style="height:145px; overflow: auto; resize: both"><legend>Select a recipe</legend>
+<div style="height:170px; overflow: hidden; resize: both; display: flex;">
+<fieldset style="flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column"><legend>Select a recipe</legend>
+<div style="overflow: auto; flex: 1;">
 <a data-title="123-a" href="javascript:GF_snow_mixer.recipe('crc,crclctc,ctcrc,rcl,c,c','right')"><img src="123-a.png" alt=""></a> &nbsp;
 <a data-title="123-b" href="javascript:GF_snow_mixer.recipe('rcl,ctc,crcllc,crrclcr,ctc,cl','left')"><img src="123-b.png" alt=""></a> &nbsp;
 <a data-title="132-a" href="javascript:GF_snow_mixer.recipe('-,ctc,ctc,ctc,ctc,ctc','right')"><img src="132-a.png" alt=""></a> &nbsp;
@@ -43,7 +45,9 @@ You can find some hints below the diagrams.
 <a data-title="623451-a" href="javascript:GF_snow_mixer.recipe('r,c,crc,ctc,lcrcl,ctc,crc,cl','left')"><img src="623451-a.png" alt=""></a> &nbsp;
 <a data-title="623541-a" href="javascript:GF_snow_mixer.recipe('-,ctc,ct,crc,ctc,ctc','left')"><img src="623541-a.png" alt=""></a> &nbsp;
 <a data-title="623541-b" href="javascript:GF_snow_mixer.recipe('-,cl,ctctcr,ct,ctc,c','right')"><img src="623541-b.png" alt=""></a> &nbsp;
+</div>
 </fieldset>
+</div>
 
 <div id="fragmentDiv"></div>
 <script type="text/javascript" src="mix.js"></script>
@@ -78,4 +82,3 @@ A [tutorial] gives a general introduction, elaborates choosing stitches and twea
 [PDF]: /GroundForge-help/clips/print-as-pdf
 [footsides]: /GroundForge-help/snow-mix#footsides
 [recipes]: /GroundForge-help/snow-mix#recipes-for-the-mixer
-
