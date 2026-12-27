@@ -1,6 +1,5 @@
-- API
-  - [Intro](/GroundForge/API)
-  - jsdoc
-    - [Hybrid](jsdoc-hybrid.md)
-    - [NudgePairs](jsdoc-nudgePairs.md)
-    - [Panel](jsdoc-panel.md)
+- [API Intro](/GroundForge/API)
+- generated jsdoc
+  - [Hybrid](jsdoc-hybrid.md)
+  - [NudgePairs](jsdoc-nudgePairs.md)
+  - [Panel](jsdoc-panel.md)

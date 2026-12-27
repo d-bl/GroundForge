@@ -18,12 +18,12 @@ sidebar: API
     * [thread.html](#threadhtml)
   * [Download SVG](#download-svg)
 
-GroundForge is a library to generate thread diagrams from pair diagrams for bobbin lace.
+GroundForge generates bobbin-lace thread diagrams from pair diagrams.
 
 Current User Interfaces
 =======================
 
-* The initial editor (aka the page _tiles_) is split into
+* The initial editor (known as _tiles_ until 2023) is split into
   * [pattern editor](/GroundForge/pattern)
   * [stitches](/GroundForge/stitches)
   * [droste](/GroundForge/droste)
@@ -35,42 +35,33 @@ Current User Interfaces
 Widgets / Work in progress
 ================
 
-To update jsdoc for [hybrid](jsdoc-hybrid.md), [nudegPairs](jsdoc-nudgePairs.md) and [panel](jsdoc-panel.md)
-run `bash generate-API-jsdoc.sh` from the repository root with Node.js 18+
-and npm installed. The script does not replace the handwritten API pages.
+To update the JSDoc pages, run `generate-API-jsdoc.sh` from the repository
+root with Node.js 18+ and npm installed. The script does not replace handwritten
+API pages.
 
-The next sections are manual API descriptions and demonstrators that caused
-too much copy-pasting between the current user interfaces.
-Some new scripts are created to share code between the user interfaces.
+The following components are shared between pages:
 
-* [Stitch gallery](stitch-gallery) shares code between _nets_, _stitches_ and _droste_.
-* [Panels](panels) is created to be reused on several existing pages before developing new pages.
-  The stitches gallery is not yet flexible enough to be used along with the panels.
-* [Hybrid](../drosteMixer.md) was created to test the _panel.js_ code.
-  It is evolving into a page that combines functionality of
-  the pages _stitches_, _droste_ and a variant of the _snow mixer_.
-  This variant was inspired when writing 
-  [snow with two droste steps](/GroundForge-help/snow-mix/droste),
-  it connects the 3/6 pair snowflakes in an [asymmetric](/GroundForge-help/snow-mix/droste/#spiderysnowyasym-connections/) way.
-  By hiding or not generating certain components, the script could be used
-  to replace the three pages.
-* A [tiling gallery](/GroundForge/tileGallery) 
-  is emerging, stand alone and for the hybrid page.
-  
+* [Stitch gallery](stitch-gallery) is used by _nets_, _stitches_, and _droste_.
+* [Panels](panels) is intended for reuse across pages; the stitch gallery is not
+  yet flexible enough to use together.
+* [Hybrid](../drosteMixer.md) combines features of
+  _stitches_, _droste_, and _snow mixer_. Its snow variant was inspired by
+  [snow with two droste steps](/GroundForge-help/snow-mix/droste) and connects
+  3/6 pair snowflakes [asymmetrically](/GroundForge-help/snow-mix/droste/#spiderysnowyasym-connections/).
+  It could eventually replace the three pages by hiding or omitting components.
+* [Tiling gallery](/GroundForge/tileGallery) is being developed both standalone
+  and for the hybrid page.
 
 Demonstrators
 =============
 
-A few demonstrators are not covered by the widgets. 
-The pages listed below are some "hello world"-s of the basic components
-that work together in the user interfaces.
-These components can be tweaked, combined or inspire
-additional user interfaces for special use cases.
+These small examples show components that can be adapted or combined into
+new pages. See also [URL query](#url-query).
 
 | source                    | examples see&nbsp;also&nbsp;[query](#url-query)                            | notes                                                                                                                                                                                                                                          |
 |:--------------------------|----------------------------------------------------------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [proto.html][protoCode]   | [spiders][protoSpiders], [rose][protoRose]                                 | Pattern definition.                                                                                                                                                                                                                            |
-| [sheet.html][sheetCode]   | [sheet.html](sheet.html)                                                   | Pattern families.<br> A simplified hardcoded variant of the [page](/GroundForge/sheet.html) that takes a family of [Tesselace patterns](/tesselace-to-gf/) as parameter, you probably can make more and intermediate [variations][explanation] |
+| [proto.html][protoCode] | [spiders][protoSpiders], [rose][protoRose] | Pattern definition. |
+| [sheet.html][sheetCode] | [sheet.html](sheet.html) | Pattern families: a simplified, hardcoded variant of the [page](/GroundForge/sheet.html) that accepts [Tesselace patterns](/tesselace-to-gf/). See [variations][explanation]. |
 
 [explanation]: /GroundForge-help/Reshape-Patterns
 
@@ -88,44 +79,31 @@ additional user interfaces for special use cases.
 Create your own variant
 =======================
 
-Steps to create your own variations of the demonstrator pages.
-
-* create a new directory with sub-directories `api` and `js`
-* download raw versions of the [source(s)](https://github.com/d-bl/GroundForge/tree/master/docs/API) of your choice into the `api` directory
-* download raw versions of the referenced [scripts](https://github.com/d-bl/GroundForge/tree/master/docs/js) into the `js` directory
-* your local page(s) should now behave like the public versions,
-  you can grab other URL queries from the examples on [MAE-gf](/MAE-gf). 
-
-Now you can fiddle around with your own knowledge of HTML, JavaScript, CSS, whatever framework you fancy to add or embed something on your own web pages.
+1. Create a directory with `api` and `js` subdirectories.
+2. Download the raw [demonstrator sources](https://github.com/d-bl/GroundForge/tree/master/docs/API)
+   into `api` and their referenced [scripts](https://github.com/d-bl/GroundForge/tree/master/docs/js)
+   into `js`.
+3. Open and adapt the local pages. Find more example URL queries on [MAE-gf](/MAE-gf).
 
 Java environment
 ================
 
-Note that the functions called from `GroundForge-opt.js` are also available for a JVM environment on the server side.
-For that purpose you can look around in the [releases](https://github.com/d-bl/GroundForge/releases)
-for a `jar` asset. The downloads above then should be taken
-from the source code zip or tar of the same release.
+The functions in `GroundForge-opt.js` are also available for a JVM.
+Download a JAR from [releases](https://github.com/d-bl/GroundForge/releases),
+using the source zip or tar from the same release for the files above. 
+Alternatively, clone the repository and import the project into an IDE
+as a Maven project, not an SBT project.
+Run `mvn clean install -DskipTests` to build a JAR in
+`target`, or use a `toJS` script to build `GroundForge-opt.js`.
 
-An alternative to wait for an irregular release:
-create a local clone from the github project and 
-run `mvn clean install -DskipTests` for an up to date `jar` in the `target` directory
-or one of the `toJS` scripts for `GroundForge-opt.js`.
-
-When importing the project into an IDE (for example the community edition of Intellij)
-ignore the suggestion to import as an SBT project, do _import as a maven project_.
-
-Note that plain Scala code only runs on a JVM environment
-while the GroundForge library is writtein in ScalJS with the purpose
-to run also in a JavaScipt environment.
 File access and plain Scala libraries are limited to the test classes.
 The tests run with Maven or by your IDE.
+Library methods generally exchange primitive values; the host
+language can retain complex data between calls.
 
-Exchanging complex data types between the library and Java or JavaScript can be complicated.
-So the methods are designed to exchange primitive data as much as possible,
-or the host language stores the data to be passed on to other library calls.
-
-Note that Github builds the pattern editor with jekyll, instructions to [test locally](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/testing-your-github-pages-site-locally-with-jekyll),
-see also how to [publish](/GroundForge-help/Stable) your own fork on `github.io`.
+GitHub builds the site with Jekyll. See how to
+[test locally](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/testing-your-github-pages-site-locally-with-jekyll)
+or [publish a fork](/GroundForge-help/Stable).
 
 
 Notes on the HTML/JS code
@@ -134,66 +112,56 @@ Notes on the HTML/JS code
 URL query
 ---------
 
-The diagram editor and some API pages for pairs and threads need the same set of query parameters.
-The query of the diagram editor is assembled by JavaScript via the link button.
-The query mimics what would be sent to a server when submitting the form.
-Many fields of the form are hidden to the user.
-
-To avoid outdated documentation: look for the usage of `TilesConfig.queryFields`.
-* Droste patterns use additional parameters
-* `API/proto.html` uses only some of the `queryFields`.
-* `API/sheet.html` does not use a query at all.
+The link buttons of the _pattern_ and _stitches_ pages assemble query parameters from form fields.
+The former _tiles_ used hidden fields for stitches, the new stitches field has a single text field.
+Clicking a stitch in the diagram creates the query parameter.
+These arguments are passed on to configuration functions;
+see `TilesConfig.queryFields` for their current usage.
+Droste patterns use additional parameters, `API/proto.html` uses only some of the parameters,
+and `API/sheet.html` does not use a query at all.
 
 Inline SVG
 ----------
-The demonstrators assign SVG content to `<div>` elements. Let us compare two methods to assign the content:
+The demonstrators assign SVG content to `<div>` elements using either:
 
-    d3.select('#someId').html(svg)`
+    d3.select('#someId').html(svg)
     document.getElementById("someId").innerHTML = svg
 
-The first method requires the library `js/d3.v4.min.js`, which is primarily 
-intended to take care of the animation alias nudging of nodes.
-The second is plain JavaScript but terminates the script with an 
-exception if the id does not exist in the DOM of the page.
-The SVG content is generated with calls to the library `js/GroundForge-opt.js`.
-This library is compiled to JavaScript from [ScalaJS code][GFCode], look for `@JSExport` annotations.
+The first requires `js/d3.v4.min.js`, also used for nudging nodes; the second
+throws an exception if the element ID is absent. The SVG is generated by
+`js/GroundForge-opt.js`, compiled from [Scala.js code][GFCode] with `@JSExport`
+annotations.
 
 Event handling
 --------------
-Except for the _pattern families_, the diagrams have out of the box event handling.
-
-The SVG elements for stitches have an attribute `onclick="clickedStitch(event)"`,
-bobbins and the starts of threads have `onclick="clickedThread(event)"`.
-On `proto.html` we have `onclick="resetStitch(event)"` and hidden form fields with `onchange="showProto()"`.
+Except for _pattern families_, diagrams include event handlers. Stitch SVG
+elements use `onclick="clickedStitch(event)"`; bobbins and thread starts use
+`onclick="clickedThread(event)"`. In `proto.html`, stitches use
+`onclick="resetStitch(event)"` and hidden form fields use `onchange="showProto()"`.
 
 Animation alias nudging nodes
 -----------------------------
 
 ### pair.html
 
-The function `PairSvg.render` generates the SVG content for a pair diagram
-with [4-colors-per-stitch](/GroundForge-help/color-rules).
-The generated elements with class `link` have identifiers that concatenate 
-the identifiers of the source/target elements with class `node`. 
-The identifiers of the SVG elements are unique.
-The identifiers shown in pop-ups (titles) of the diagrams are only unique within
-the bold area of the pattern diagram. An example:
+`PairSvg.render` generates pair-diagram SVG with
+[4-colors-per-stitch](/GroundForge-help/color-rules). Each `link` ID concatenates
+its source and target `node` IDs. SVG element IDs are unique, but the
+identifiers in pop-up titles are unique only within the bold area of the pattern:
 
     <path id="r0c4-r1c3" class="link" d="..." style="..."></path>
     <g id="r0c4" class="node" transform="..."><title>ctc - a1</title>ct - a1</g>
     <g id="r1c3" class="node" transform="..."><title>ctc - a1</title>ctct - b2</g>
 
-The script `js/nudgePairs.js` uses the concatenated identifiers
-to find and bind the data required by the `d3` library.
-The nudge script rewrites the values for the `d` and `transform`
-attributes as calculated by the `d3` forces. 
+`js/nudgePairs.js` uses these IDs to bind data for D3js and updates the `d` and
+`transform` attributes according to its forces.
 
 ### thread.html
 
-The function`showGraph` in `thread.html` does both the rendering and the nudging of thread
-diagrams as well as old style pair diagrams. The latter are stepping stones for the first.
-ScalaJS data structures are paired up with generated SVG elements to compute the forces.
-A ScalaJS method uses this data to compute the `d` attribute of links with shortened starts or ends.
+`showGraph` in `thread.html` renders and nudges thread diagrams and old-style
+pair diagrams. Scala.js data structures are paired with SVG elements to compute
+forces; a Scala.js method uses that data to calculate link `d` attributes with
+shortened starts or ends.
 
 Download SVG
 ------------
@@ -204,7 +172,6 @@ A download link can be created as follows:
     el.setAttribute('href', 'data:image/svg+xml,' + encoded)
     el.setAttribute('download', 'some-file-name.svg')
 
-The former `tiles` page used to be a very crowded user interface.
-Too many copies of too much data on the page might overwhelm browsers.
-Some detours are implemented that set the download content only when needed.
-For desktop browsers the href is set at `onHover` events, touch devices don't have such an event.
+To avoid overwhelming browsers with duplicate data, some pages set the download
+content only when needed. On desktop, the href is set on hover; touch devices do
+not have a hover event.
