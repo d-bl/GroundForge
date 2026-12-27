@@ -1,7 +1,8 @@
 /**
  * GroundForge page generator.
  *
- * The surrounding page should take care of the house style like headers footers and menu's with help pages..
+ * The load functions generate the content of a page.
+ * The surrounding page takes care of the house style like headers footers and menu's with help pages.
  *
  * Requires:
  * - d3.v4.min.js for nudgeDiagram

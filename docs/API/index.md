@@ -34,14 +34,18 @@ Current User Interfaces
 Widgets / Work in progress
 ================
 
-The next sections describe API's and demonstrators that caused
+To update jsdoc for [hybrid](jsdoc-hybrid.md), [nudegPairs](jsdoc-nudgePairs.md) and [panel](jsdoc-panel.md)
+run `bash generate-API-jsdoc.sh` from the repository root with Node.js 18+
+and npm installed. The script does not replace the handwritten API pages.
+
+The next sections are manual API descriptions and demonstrators that caused
 too much copy-pasting between the current user interfaces.
-Some new scripts are started to share code between the user interfaces.
+Some new scripts are created to share code between the user interfaces.
 
 * [Stitch gallery](stitch-gallery) shares code between _nets_, _stitches_ and _droste_.
-* [Panels](panels) is started to be reused on several existing pages before developing new pages.
+* [Panels](panels) is created to be reused on several existing pages before developing new pages.
   The stitches gallery is not yet flexible enough to be used along with the panels.
-* [Hybrid](../drosteMixer.md) was started to test the _panel.js_ code.
+* [Hybrid](../drosteMixer.md) was created to test the _panel.js_ code.
   It is evolving into a page that combines functionality of
   the pages _stitches_, _droste_ and a variant of the _snow mixer_.
   This variant was inspired when writing 
