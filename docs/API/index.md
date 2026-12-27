@@ -1,6 +1,7 @@
 ---
 layout: default
 title: API
+sidebar: API
 ---
 
 * [Current User Interfaces](#current-user-interfaces)
