@@ -36,8 +36,7 @@ Widgets / Work in progress
 ================
 
 To update the JSDoc pages, run `generate-API-jsdoc.sh` from the repository
-root with Node.js 18+ and npm installed. The script does not replace handwritten
-API pages.
+root with Node.js 18+ and npm installed.
 
 The following components are shared between pages:
 
@@ -45,7 +44,7 @@ The following components are shared between pages:
 * [Panels](panels) is intended for reuse across pages; the stitch gallery is not
   yet flexible enough to use together.
 * [Hybrid](../drosteMixer.md) combines features of
-  _stitches_, _droste_, and _snow mixer_. Its snow variant was inspired by
+  _stitches_, _droste_, and a new _drosteMixer_. The snow galleries of the latter were inspired by
   [snow with two droste steps](/GroundForge-help/snow-mix/droste) and connects
   3/6 pair snowflakes [asymmetrically](/GroundForge-help/snow-mix/droste/#spiderysnowyasym-connections/).
   It could eventually replace the three pages by hiding or omitting components.
@@ -122,7 +121,7 @@ and `API/sheet.html` does not use a query at all.
 
 Inline SVG
 ----------
-The demonstrators assign SVG content to `<div>` elements using either:
+The demonstrators assign SVG content to `<div>` elements with one of the following methods:
 
     d3.select('#someId').html(svg)
     document.getElementById("someId").innerHTML = svg
@@ -160,8 +159,8 @@ identifiers in pop-up titles are unique only within the bold area of the pattern
 
 `showGraph` in `thread.html` renders and nudges thread diagrams and old-style
 pair diagrams. Scala.js data structures are paired with SVG elements to compute
-forces; a Scala.js method uses that data to calculate link `d` attributes with
-shortened starts or ends.
+forces; a Scala.js method uses that data to calculate the `d` attributes of links
+(lines connecting nodes alias stitches) with shortened starts or ends.
 
 Download SVG
 ------------
