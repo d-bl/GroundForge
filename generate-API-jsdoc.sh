@@ -23,7 +23,7 @@ fi
 staging="$(mktemp -d)"
 trap 'rm -rf -- "$staging"' EXIT
 
-for source in docs/js/*.js; do
+for source in docs/*/*.js; do
     case "${source##*/}" in
         d3.v4.min.js|dompurify_3.2.6.js|GroundForge-opt.js|svd-1.1.1.js) continue ;;
     esac

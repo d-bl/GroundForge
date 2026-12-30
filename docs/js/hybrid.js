@@ -1,8 +1,14 @@
 /**
- * GroundForge page generator.
+ * @description GroundForge page generator.
  *
- * The load functions generate the content of a page.
- * The surrounding page takes care of the house style like headers footers and menu's with help pages.
+ * The primary load function creates all components to manipulate a pair diagram and thread diagram.
+ * Both diagram captions contain a Droste step-number field. A shared field allows
+ * users to control both step numbers and keep them synchronized.
+ *
+ * Wrapper functions set initial values and select which components to hide.
+ * A web page should provide page layout components like headers, footers and menus for help pages.
+ * The page should also provide a container for all generated components
+ * and call a load function with that container as argument.
  *
  * Requires:
  * - d3.v4.min.js for nudgeDiagram
@@ -10,15 +16,40 @@
  * - nudgeDiagram of nudgePairs.js
  * - panel.js
  * - GF_Random of stitch-gallery.js
+ *
  * @namespace
  */
 const GF_hybrid = {
+    /**
+     * Path to the parent of the images folder used in this script.
+     * The default value is '.' which works for the GitHub pages in the docs folder.
+     * @type {string}
+     */
     content_home: '.',
+    /**
+     * Background color for panels that need to be refreshed.
+     * @type {string}
+     */
     dirtyBackGround: "#f0f0f0",
     getRandomStitch() {
         return GF_Random.genRandomStitch(3, 2, 1, 1);
     },
-    recipes: {
+    /**
+     * Data for the stitch and snow galleries. See also `GF_tiles.gallery`.
+     * The snow gallery entries have the form
+     *
+     * - filename of images in the folder images/4-8-legs respectively mix4snow
+     * - content for the tweak field: basic stitch
+     * - content for the tweak field: Droste applied to basic stitch
+     * - not yet used: optional stitches for another Droste step
+     *
+     * @property {Array<Array<string>>} snow4 Recipes for the 4/8 pair snow gallery.
+     * @property {Array<Array<string>>} snow3 Recipes for the 3/6 pair snow gallery.
+     * @property {string[]} stitches Basic stitches displayed in the stitch gallery. The image filename is derived from the basic stitch string.
+     *
+     * @namespace
+     */
+    recipe_galleries: {
         snow4: [
             // screenshots taken at 50% zoom level
             // ndb: patterns from "naar de bron" by Nora Andries
@@ -96,7 +127,7 @@ const GF_hybrid = {
                 <br>random
               </button>`;
             // set of predefined stitches
-            for (let stitch of GF_hybrid.recipes.stitches) {
+            for (let stitch of GF_hybrid.recipe_galleries.stitches) {
                 element.innerHTML += `
             <button type="button" class="recipe-btn" onclick="GF_hybrid.tweak.setRecipe('${stitch}')">
                 <svg width="20" height="24">
@@ -288,9 +319,9 @@ const GF_hybrid = {
     galleryPanels: {
         specs: {
             'pattern': {caption: 'Pattern gallery', load(){GF_tiles.loadGallery({jsAction: 'GF_hybrid.setPattern(this);return false;', containerId: 'pattern'});} },
-            'snow3': {caption: '3/6 pair snow gallery', load(){GF_hybrid.recipes.createSnowGallery(GF_hybrid.recipes.snow3, 'snow3', `mix4snow`);}},
-            'snow4': {caption: '4/8 pair snow gallery', load(){GF_hybrid.recipes.createSnowGallery(GF_hybrid.recipes.snow4, 'snow4', `images/4-8-legs`);}},
-            'stitches': {caption: 'Stitches gallery', load(){GF_hybrid.recipes.createStitchGallery('stitches');}}
+            'snow3': {caption: '3/6 pair snow gallery', load(){GF_hybrid.recipe_galleries.createSnowGallery(GF_hybrid.recipe_galleries.snow3, 'snow3', `mix4snow`);}},
+            'snow4': {caption: '4/8 pair snow gallery', load(){GF_hybrid.recipe_galleries.createSnowGallery(GF_hybrid.recipe_galleries.snow4, 'snow4', `images/4-8-legs`);}},
+            'stitches': {caption: 'Stitches gallery', load(){GF_hybrid.recipe_galleries.createStitchGallery('stitches');}}
         },
         createHTML(container) {
             const galleryKeys = Object.keys(this.specs);
@@ -312,11 +343,11 @@ const GF_hybrid = {
             }
             document.getElementById('pattern').parentNode.insertAdjacentHTML(
                 'beforeend',`
-                <div style="display: inline-block">More on
-                <a href="/tesselace-gf">tesselace-gf</a>,
-                <a href="/MAE-gf">MAE-gf</a> or
-                <a href="/GroundForge/pattern">D.I.Y.</a>
-                </div>
+                <p> More on
+                <a href="/tesselace-gf" target="_blank">tesselace-gf</a>,
+                <a href="/MAE-gf" target="_blank">MAE-gf</a> or
+                <a href="/GroundForge/pattern" target="_blank">D.I.Y.</a>
+                </p>
                 `);
 
             // allways needed
@@ -407,7 +438,7 @@ const GF_hybrid = {
         getLinkHtmlString() {return `<a id="selfRef" href="?${decodeURIComponent(this.params.toString())}">Pattern</a>`},
         setParams(newParams) {
             // for historical reasons: step-1 is URL argument &droste2
-            for(const [key,value] of Object.entries(newParams)) {
+            for(const [key,value] of new URLSearchParams(newParams)) {
                 this.params.set(key, value);
                 if (/^droste[123]$/.test(key)) {
                     document.getElementById(key).value = value;
@@ -606,18 +637,22 @@ const GF_hybrid = {
             threadPanel.scrollIntoView({behavior: 'smooth', block: 'center'});
         }
     },
+    /**
+     * Handler of a clicked SVG link in the pattern gallery.
+     *
+     * Loads the linked pair diagram, sets the Droste step level of the pair diagram to 0, clears the thread diagram.
+     * @param {!HTMLElement} element - The link element clicked in the gallery image.
+     */
     setPattern(element) {
         let q = element.getAttribute('xlink:href').split('?')[1];
-        this.patternLink.setValue(q);
+        this.patternLink.setParams(q); // TODO this does not set window.location.search as used by getValue
         document.getElementById('pairStep').value = 0;
-        document.getElementById('droste1').value = '';
-        document.getElementById('droste2').value = '';
-        document.getElementById('droste3').value = '';
         this.generateSelectedDiagram('pair');
         this.setStitchEvents();
         this.generateLegend();
         document.getElementById('thread_panel').innerHTML = '';
         GF_panel.scrollIfTooLittleIsVisible(document.getElementById('pair_panel'));
+        return false; // prevent default link behavior
     },
     generateLegend(){
         const dict = {};
@@ -700,8 +735,7 @@ const GF_hybrid = {
         }
     },
     /**
-     * Loads all components required for the droste mixer.
-     * @memberof GF_hybrid
+     * Loads a pair diagram and thread diagrams and further components to manipulate the diagrams. To be called by a wrapper function.
      * @param {!HTMLElement} container receives the generated components
      */
     load(container) {
@@ -800,7 +834,7 @@ const GF_hybrid = {
         }
     },
     /**
-     * Wrapper for load. Initial step is 1
+     * Wrapper for load. Only one field for the droste step number is shown. Its initial value is 1.
      *
      * @param {!HTMLElement} container receives the generated components
      */
@@ -812,7 +846,7 @@ const GF_hybrid = {
         GF_hybrid.deferredLoading();
     },
     /**
-     * Wrapper for load. Initial step is 0
+     * Wrapper for load. None of the fields for the droste step number is shown. Their values are 0.
      *
      * @param {!HTMLElement} container receives the generated components
      * */
@@ -824,7 +858,10 @@ const GF_hybrid = {
         GF_hybrid.deferredLoading();
     },
     /**
-     * Wrapper for load. Hides the third step field
+     * Wrapper for load.
+     * The galleries for snowflakes are enabled and the field "droste applied to basic stitch" is shown.
+     * The diagram captions show the droste step number, the third input field is hidden.
+     * The snowflakes need the pair diagrams one level higher than the thread diagrams.
      *
      * @param {!HTMLElement} container receives the generated components
      * */
