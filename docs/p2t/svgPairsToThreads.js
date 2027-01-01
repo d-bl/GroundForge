@@ -47,8 +47,8 @@ const GF_svgP2T = {
     /**
      * Creates a new stitch diagram in the given SVG container based on the provided stitch input value.
      *
-     * See https://github.com/d-bl/GroundForge/tree/master/docs/p2t#function-newstitch
-     * or https://github.com/jo-pol/GroundForge/tree/master/docs/p2t#function-newstitch
+     * See {@ https://github.com/d-bl/GroundForge/tree/master/docs/p2t#function-newstitch}
+     * or {@ https://github.com/jo-pol/GroundForge/tree/master/docs/p2t#function-newstitch}
      *
      * @param {string} stitchInputValue - The stitch input value (e.g., "clrt").
      * @param {number} firstKissingPathNr - The starting index for kissing paths. Zero for the very first stitch.
