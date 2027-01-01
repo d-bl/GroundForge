@@ -171,6 +171,6 @@ function showGraph(set, caption, q) {
   const container = fig.append("div")
   container.html(svg.replace("<g>","<g transform='scale(0.6,0.6)'>"))
   fig.append("figcaption").append("pre").append("a")
-     .text(caption).attr("href",'stitches.html?' + q).attr("target", '_blank')
+     .text(caption).attr("href",'stitches?' + q).attr("target", '_blank')
   nudgeDiagram(container.select("svg"))
 }

@@ -1,5 +1,26 @@
-GF_tiles = {
+/**
+ * @license GPL-3.0-or-later
+ * @description Gallery of tile patterns.
+ *
+ * Requires:
+ * - GroundForge-opt.js to render diagrams
+ * - panel.js
+ *
+ * @namespace
+ */
+const GF_tiles = {
+    /**
+     * Path to the parent of the images folder used in this script.
+     * The default value is the root relative path '/GroundForge' which works for the GitHub pages in the docs folder.
+     * @type {string}
+     */
     content_home: '/GroundForge',
+    /**
+     * Gallery of tile patterns. Enumeration of SVG files in the tileGallery folder.
+     * Each SVG file contains at least one link to a pattern.html page with a query string that specifies the tile pattern.
+     * Versions b/d are flipped in a vertical mirror, version V|H in a horizontal mirror.
+     * @type {string[]}
+     */
     gallery: [
         "H2Checker.svg",
         "H4Bathroom.svg",
@@ -16,6 +37,17 @@ GF_tiles = {
         "D4Steps.svg",
         "D5Steps.svg"
     ],
+    /**
+     * Handler of a clicked SVG link in the pattern gallery.
+     *
+     * Requires a div with id 'previews' to be present in the DOM.
+     * The content of this div is replaced with inactive diagrams for pairs and threads.
+     * The captions of the diagrams contain links to pages with active versions of the diagrams.
+     * A set of diagrams for each link found in the SVG with the clicked link.
+     *
+     * @param {HTMLElement} clickedElement - The link element that was clicked to trigger the preview display.
+     * @returns {boolean} - Returns false to prevent default action.
+     */
     showPreviews(clickedElement) {
         const previewDiv = document.getElementById('previews');
         if (!previewDiv || !clickedElement || !clickedElement.parentElement) return false;
@@ -31,10 +63,9 @@ GF_tiles = {
                 GF_panel.load({
                     id: safePanelId,
                     parent: previewDiv,
-                    size:{width:'360px', height: '200px'},
                     caption: `
                     ${text}: change&nbsp;
-                    <a href="${(xlink||'').replace(/pattern.html/, 'stitches.html')}" target="_blank">stitches</a>&nbsp;
+                    <a href="${(xlink||'').replace(/pattern/, 'stitches')}" target="_blank">stitches</a>&nbsp;
                     &nbsp;or&nbsp;
                     <a href="${xlink}" target="_blank">pattern</a>
                     `
@@ -42,8 +73,6 @@ GF_tiles = {
                 GF_panel.diagramSVG({id: safePanelId, query: q, type: 'pair'});
                 const panelContent = document.getElementById(safePanelId);
                 if (!panelContent) return;
-                panelContent.style.resize = 'none';
-                panelContent.style.overflow = 'hidden';
                 panelContent.lastElementChild.querySelector(':scope > g')
                     .setAttribute('transform','scale(1.3) translate(-65,-18)');
                 panelContent.lastElementChild.setAttribute('width', 182);
@@ -60,11 +89,23 @@ GF_tiles = {
         GF_panel.scrollIfTooLittleIsVisible(previewDiv);
         return false;
     },
+    /**
+     * Creates a captioned panel for the gallery, adds a container for the previews and loads the tile gallery into the panel.
+     *
+     * @param {HTMLElement} [parent=document.body] - The parent element where the gallery will be loaded.
+     */
     load(parent = document.body) {
-        GF_panel.load({caption: "configurations", id: "patterns", controls: ["resize"], size:{width:'100%', height: '300px'}, parent: parent});
+        GF_panel.load({caption: "configurations", id: "patterns", controls: ["resize"], parent: parent});
         parent.insertAdjacentHTML('beforeend', `<div id="previews"></div>`);
         this.loadGallery({});
     },
+    /**
+     * Load the gallery of tile patterns into the container element.
+     * The SVG files are not assigned to <img> elements but inserted directly into the DOM to allow for manipulation of the links.
+     * @param {Object} namedArgs - Named arguments.
+     * @param {string} [namedArgs.jsAction='GF_tiles.showPreviews(this)'] - JavaScript action to execute when a tile is clicked. GF_hybrid uses `GF_hybrid.setPattern(this)`
+     * @param {string} [namedArgs.containerId='patterns'] - ID of the container element where the gallery will be loaded.
+     */
     async loadGallery(namedArgs) {
         const {
             jsAction = 'GF_tiles.showPreviews(this)',
