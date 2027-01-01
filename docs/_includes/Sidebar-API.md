@@ -1,7 +1,7 @@
 - [API Intro](/GroundForge/API)
 - generated jsdoc
-  - [GF_hybrid](GroundForge/API/jsdoc-hybrid)
-  - [GF_NudgePairs](GroundForge/API/jsdoc-nudgePairs)
-  - [GF_Panel](GroundForge/API/jsdoc-panel)
-  - [GF_tiles](GroundForge/API/jsdoc-tile-gallery)
-  - [GF_svgP2T](GroundForge/API/jsdoc-svgPairsToThreads)
+  - [GF_hybrid](jsdoc-hybrid)
+  - [GF_NudgePairs](jsdoc-nudgePairs)
+  - [GF_Panel](jsdoc-panel)
+  - [GF_tiles](jsdoc-tile-gallery)
+  - [GF_svgP2T](jsdoc-svgPairsToThreads)
