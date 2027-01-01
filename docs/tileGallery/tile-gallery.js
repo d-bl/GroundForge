@@ -64,7 +64,7 @@ const GF_tiles = {
                     parent: previewDiv,
                     caption: `
                     ${text}: change&nbsp;
-                    <a href="${(xlink||'').replace(/pattern.html/, 'stitches.html')}" target="_blank">stitches</a>&nbsp;
+                    <a href="${(xlink||'').replace(/pattern/, 'stitches')}" target="_blank">stitches</a>&nbsp;
                     &nbsp;or&nbsp;
                     <a href="${xlink}" target="_blank">pattern</a>
                     `
