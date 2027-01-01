@@ -54,8 +54,7 @@ Creates a new SVG element with some room around the view box to show full width 
 ### GF_svgP2T.newStitch(stitchInputValue, firstKissingPathNr, firstNodeNr, svgContainer, containerWidth, containerHeight) ⇒ <code>number</code>
 Creates a new stitch diagram in the given SVG container based on the provided stitch input value.
 
-See {@ https://github.com/d-bl/GroundForge/tree/master/docs/p2t#function-newstitch}
-or {@ https://github.com/jo-pol/GroundForge/tree/master/docs/p2t#function-newstitch}
+See {@ /GroundForge/p2t#function-newstitch}
 
 **Kind**: static method of [<code>GF\_svgP2T</code>](#GF_svgP2T)  
 **Returns**: <code>number</code> - The last node number used in the stitch diagram.  
