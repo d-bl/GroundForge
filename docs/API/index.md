@@ -13,9 +13,6 @@ sidebar: API
   * [URL query](#url-query)
   * [Inline SVG](#inline-svg)
   * [Event handling](#event-handling)
-  * [Animation alias nudging nodes](#animation-alias-nudging-nodes)
-    * [pair.html](#pairhtml)
-    * [thread.html](#threadhtml)
   * [Download SVG](#download-svg)
 
 GroundForge generates bobbin-lace thread diagrams from pair diagrams.
@@ -133,34 +130,9 @@ annotations.
 
 Event handling
 --------------
-Except for _pattern families_, diagrams include event handlers. Stitch SVG
+Many of the SVG diagrams have event handlers. Stitch
 elements use `onclick="clickedStitch(event)"`; bobbins and thread starts use
-`onclick="clickedThread(event)"`. In `proto.html`, stitches use
-`onclick="resetStitch(event)"` and hidden form fields use `onchange="showProto()"`.
-
-Animation alias nudging nodes
------------------------------
-
-### pair.html
-
-`PairSvg.render` generates pair-diagram SVG with
-[4-colors-per-stitch](/GroundForge-help/color-rules). Each `link` ID concatenates
-its source and target `node` IDs. SVG element IDs are unique, but the
-identifiers in pop-up titles are unique only within the bold area of the pattern:
-
-    <path id="r0c4-r1c3" class="link" d="..." style="..."></path>
-    <g id="r0c4" class="node" transform="..."><title>ctc - a1</title>ct - a1</g>
-    <g id="r1c3" class="node" transform="..."><title>ctc - a1</title>ctct - b2</g>
-
-`js/nudgePairs.js` uses these IDs to bind data for D3js and updates the `d` and
-`transform` attributes according to its forces.
-
-### thread.html
-
-`showGraph` in `thread.html` renders and nudges thread diagrams and old-style
-pair diagrams. Scala.js data structures are paired with SVG elements to compute
-forces; a Scala.js method uses that data to calculate the `d` attributes of links
-(lines connecting nodes alias stitches) with shortened starts or ends.
+`onclick="clickedThread(event)"`.
 
 Download SVG
 ------------
