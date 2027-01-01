@@ -4,8 +4,11 @@ title: Random stitch generator
 sidebar: randomstitch
 ---
 
+<link rel="stylesheet" href="../p2t/styles.css" type="text/css">
 <link rel="stylesheet" href="random-stitches.css" type="text/css">
-<script src="../js/stitch-gallery.js"></script>
+<script type="text/javascript" src="../js/stitch-gallery.js"></script>
+<script type="text/javascript" src="../p2t/svgPairsToThreads.js"></script>
+<script type="text/javascript" src="../js/GroundForge-opt.js"></script>
 
 # Random stitches generator
 
@@ -20,8 +23,8 @@ Please note: a number that is too low or too high will be set to 1 resp. the max
 The number of stitches required. Minimal 1, maximal 25.    
 
 <input type="number" name="maxCrosses" id="maxCrosses" min="1" max="5" value="3" onchange="GF_Random.genVal(this)" > 
-The maximal number of crosses in a stitch. Minimal 1, maximal 5.    
-The generated stitch has at least one cross.     
+The maximal number of crosses in a stitch. Minimal 1, maximal 5.  
+The generated stitch has at least one cross.   
 
 <input type="number" name="maxTwistsBetweenCrosses" id="maxTwistsBetweenCrosses" min="1" max="5" value="1" onchange="GF_Random.genVal(this)" >
 The maximal number of twists between two crosses. Minimal 1, maximal 5.    
@@ -35,11 +38,13 @@ Use 0 if no twists at the front of a stitch are required.
 <input type="number" name="maxTwistsAfter" id="maxTwistsAfter" min="0" max="5" value="2" onchange="GF_Random.genVal(this)" >
 The maximal number of twists at the end of the stitch. Minimal 0, maximal 5.     
 E.g. ctcT. The generated stitch can have 0 twists at the end, e.g. "ctc".    
-Use 0 if no twists at the end of a stitch are required.         
+Use 0 if no twists at the end of a stitch are required.      
+
+Legend: **C** = cross (2 over 3); **L** = twist left pair (2 over 1); **R** = twist right pair (4 over 3); **T** = twist both pairs.     
 
 
-<button class="button" type="button" onclick="document.getElementById('setRandomList').innerHTML = GF_Random.genRandomStitchList()">
+<button class="button" type="button" onclick="document.getElementById('setRandomList').innerHTML = GF_Random.makeRandomStitchList()">
         Generate list of stitches</button>
 
+<p id="displayRandomArray"></p>
 
-<p id="setRandomList"></p>
