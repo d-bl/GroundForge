@@ -38,6 +38,7 @@ for source in docs/*/*.js; do
 
     jsdoc2md --no-cache --files "$source" > "$staging/content.md"
     if [[ ! -s "$staging/content.md" ]]; then
+        echo "No JSDoc for $source." >&2
         continue
     fi
     {

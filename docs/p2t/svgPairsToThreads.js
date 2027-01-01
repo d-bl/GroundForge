@@ -1,15 +1,40 @@
+/**
+ * @file svgPairsToThreads.js
+ * @license GPL-3.0-or-later
+ * @description Converts SVG pair diagrams to thread diagrams.
+ *
+ * Experimental
+ *
+ * @namespace
+ */
 const GF_svgP2T = {
     svgNS: "http://www.w3.org/2000/svg",
+    /**
+     * Gap between lines for over/under effect.
+     * @type {number}
+     */
     gap: 8,
-    lastID: 0, // to be used for unique IDs of over all SVGs on the page
+    /**
+     * Last used ID for unique SVG elements on the page.
+     * Incremented internally to ensure unique IDs for SVG elements when generating a diagram.
+     * Make sure not to reset this value to avoid ID collisions when generating multiple diagrams on the same page.
+     * @type {number}
+     */
+    lastID: 0,
 
+    /**
+     * Creates a new SVG element with some room around the view box to show full width of lines on the edge of the diagram.
+     * @param {number} w - Width of the SVG.
+     * @param {number} h - Height of the SVG.
+     * @returns {SVGElement} The newly created SVG element.
+     */
     newSVG(w, h) {
         const svg = document.createElementNS(this.svgNS, "svg");
         svg.setAttribute("width", w);
         svg.setAttribute("height", h);
         svg.setAttribute("xmlns", this.svgNS);
 
-        // show full width of lines on the edge of the viewpBox
+        // show full width of lines on the edge of the viewBox
         svg.setAttribute("viewBox", "-4 -4 " + (w + 8) + " " + (h + 8));
         return svg;
     },
@@ -20,6 +45,20 @@ const GF_svgP2T = {
         return svgDoc;
     },
 
+    /**
+     * Creates a new stitch diagram in the given SVG container based on the provided stitch input value.
+     *
+     * See https://github.com/d-bl/GroundForge/tree/master/docs/p2t#function-newstitch
+     * or https://github.com/jo-pol/GroundForge/tree/master/docs/p2t#function-newstitch
+     *
+     * @param {string} stitchInputValue - The stitch input value (e.g., "clrt").
+     * @param {number} firstKissingPathNr - The starting index for kissing paths. Zero for the very first stitch.
+     * @param {number} firstNodeNr - The starting index for nodes. Zero for the very first stitch.
+     * @param {SVGElement} svgContainer - The SVG container where the stitch will be drawn.
+     * @param {number} containerWidth - The width of the SVG container.
+     * @param {number} containerHeight - The height of the SVG container.
+     * @returns {number} The last node number used in the stitch diagram.
+     */
     newStitch(stitchInputValue, firstKissingPathNr, firstNodeNr, svgContainer, containerWidth, containerHeight) {
         let stitch = stitchInputValue
             .toLowerCase()
@@ -246,6 +285,10 @@ const GF_svgP2T = {
         document.body.appendChild(figure);
     },
 
+    /**
+     * Adds thread classes to the paths in the given SVG container based on their starting and ending points.
+     * @param {SVGElement} svgContainer - The SVG container containing the paths.
+     */
     addThreadClasses(svgContainer) {
         const svgDoc = this.findSvgDoc(svgContainer);
         const threadStarts = [];

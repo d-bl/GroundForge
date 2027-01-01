@@ -2,6 +2,9 @@
  * GroundForge component generator.
  *
  * Requires: d3.v4.min.js - GroundForge-opt.js - nudgePairs.js (nudgeDiagram)
+ * @file panel.js
+ * @license GPL-3.0-or-later
+ * @description Creates a panel structure with a configurable set of controls in the caption.
  * @namespace
  */
 const GF_panel = {

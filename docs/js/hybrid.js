@@ -1,4 +1,6 @@
 /**
+ * @file hybrid.js
+ * @license GPL-3.0-or-later
  * @description GroundForge page generator.
  *
  * The primary load function creates all components to manipulate a pair diagram and thread diagram.
