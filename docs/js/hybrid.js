@@ -1,5 +1,4 @@
 /**
- * @file hybrid.js
  * @license GPL-3.0-or-later
  * @description GroundForge page generator.
  *

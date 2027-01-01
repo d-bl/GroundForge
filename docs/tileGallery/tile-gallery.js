@@ -1,5 +1,4 @@
 /**
- * @file tile-gallery.js
  * @license GPL-3.0-or-later
  * @description Gallery of tile patterns.
  *

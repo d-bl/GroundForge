@@ -1,5 +1,4 @@
 /**
- * @file svgPairsToThreads.js
  * @license GPL-3.0-or-later
  * @description Converts SVG pair diagrams to thread diagrams.
  *
